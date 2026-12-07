@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    font-family: 'Be Vietnam Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  body {
+    @apply bg-slate-950 text-slate-100 overflow-x-hidden select-none;
+    margin: 0;
+    padding: 0;
+    font-family: 'Be Vietnam Pro', 'Montserrat', sans-serif;
+  }
+}
+
+/* Ghi đè font-serif mặc định để đảm bảo Tiếng Việt 100% chuẩn nét */
+.font-serif {
+  font-family: 'Be Vietnam Pro', 'Montserrat', sans-serif;
+}
+
+/* Font văn chương cao cấp (100% hỗ trợ dấu Tiếng Việt chuẩn) dành riêng cho Tấm Thiệp Kỷ Niệm */
+.font-editorial {
+  font-family: 'Playfair Display', 'Lora', Georgia, serif !important;
+}
+
+.font-letter {
+  font-family: 'Lora', 'Be Vietnam Pro', Georgia, serif !important;
+}
+
+/* Chất liệu giấy cotton ngà kem thủ công & dòng kẻ viết thư tay vàng nhạt */
+.stationery-paper {
+  background-color: #fbf4e6;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 245, 0.95) 0%, rgba(251, 242, 224, 0.7) 55%, rgba(244, 231, 206, 0.92) 100%);
+}
+
+.stationery-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(184, 138, 68, 0.22) 31px,
+    rgba(184, 138, 68, 0.22) 32px
+  );
+  background-position: 0 2px;
+}
+
+/* Custom Keyframe Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.5));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.9));
+  }
+}
+
+@keyframes flameFlicker {
+  0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+  25% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  50% { transform: scale(0.95) rotate(-1deg); opacity: 0.9; }
+  75% { transform: scale(1.05) rotate(3deg); opacity: 0.98; }
+  100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 0.4s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #fbbf24 0%, #fff 50%, #fbbf24 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Custom Scrollbar tinh tế cho thiệp */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(180, 138, 72, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 138, 72, 0.45);
+  border-radius: 999px;
+}
+
+/* CHẾ ĐỘ IN THIỆP CHUẨN 100% GIỐNG GIAO DIỆN WEB (GIỮ ĐÚNG MÀU, HỌA TIẾT, DÒNG KẺ) */
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 8mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #2f1b16 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Ẩn toàn bộ nền bàn tiệc & nút bấm ngoài tấm thiệp khi in */
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-birthday-card,
+  #printable-birthday-card * {
+    visibility: visible;
+  }
+
+  #printable-birthday-card {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: 100% !important;
+    max-width: 148mm !important;
+    min-height: 194mm !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .print-hide-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .print-blank-text {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+}
